@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ - offline library</title>
+<link rel="stylesheet" href="assets/reader.css">
+</head>
+<body class="library">
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Offline reading copy</p>
+    <h1 id="series-title">__TITLE__</h1>
+    <p class="byline" id="byline"></p>
+    <p class="lede" id="description"></p>
+    <div class="actions">
+      <a class="button primary" id="continue" href="#" hidden>Continue reading</a>
+      <a class="button" id="start" href="#">Start from the beginning</a>
+      <button class="button quiet" id="theme" type="button">Light theme</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <h2 class="section">Reading order</h2>
+  <ol class="volumes" id="volumes"></ol>
+  <section class="notes" id="related" hidden>
+    <h2 class="section">Related projects not in this reading order</h2>
+    <ul id="related-list"></ul>
+  </section>
+  <section class="notes">
+    <h2 class="section">About this copy</h2>
+    <p id="attribution"></p>
+    <p id="usage"></p>
+    <p id="docs"></p>
+    <p class="fine" id="generator"></p>
+  </section>
+</main>
+<noscript><p class="wrap">This offline reader needs JavaScript. The pages themselves are ordinary image files in the <code>media</code> folder, listed in order in READING_ORDER.md.</p></noscript>
+<script src="data/series.js"></script>
+<script src="assets/library.js"></script>
+</body>
+</html>

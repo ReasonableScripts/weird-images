@@ -1,0 +1,8 @@
+requests>=2.31
+beautifulsoup4>=4.12
+Pillow>=10.1
+img2pdf>=0.5
+# optional:
+# playwright>=1.40      (fetch --engine browser)
+# gallery-dl>=1.27      (alternative downloader; see README)
+# pytest>=7             (tests)

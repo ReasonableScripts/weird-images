@@ -1,0 +1,18 @@
+# The archive itself stays on your machine: downloaded pages and the generated
+# CBZ/PDF/HTML are someone else's copyrighted work and must not be pushed.
+/library/
+/output/
+/demo/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.part
+*.part.json
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="assets/reader.css">
+</head>
+<body class="reader">
+<header class="bar" id="bar">
+  <a class="button quiet home" href="index.html" title="Back to the library">Library</a>
+  <div class="where">
+    <span class="vol" id="vol-title"></span>
+    <span class="counter" id="counter"></span>
+  </div>
+  <div class="chapter-nav">
+    <button class="button quiet" id="prev-ch" type="button" title="Previous chapter" aria-label="Previous chapter">&lsaquo;</button>
+    <select id="chapter" aria-label="Chapter"></select>
+    <button class="button quiet" id="next-ch" type="button" title="Next chapter" aria-label="Next chapter">&rsaquo;</button>
+  </div>
+  <div class="tools">
+    <button class="button quiet" id="mode" type="button" title="Switch between continuous scroll and one page at a time (m)"></button>
+    <button class="button quiet" id="fit" type="button" title="Page size (f)"></button>
+    <button class="button quiet" id="theme" type="button" title="Light / dark (t)"></button>
+    <button class="button quiet" id="help" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+</header>
+<main id="stage" tabindex="-1"></main>
+<dialog id="help-box">
+  <h2>Keyboard</h2>
+  <dl>
+    <dt>&rarr; / &larr;</dt><dd>next / previous page (page mode) or chapter (scroll mode)</dd>
+    <dt>j / k</dt><dd>next / previous post</dd>
+    <dt>m</dt><dd>scroll mode / page mode</dd>
+    <dt>f</dt><dd>page size</dd>
+    <dt>t</dt><dd>light / dark</dd>
+    <dt>i</dt><dd>show or hide post details</dd>
+  </dl>
+  <form method="dialog"><button class="button">Close</button></form>
+</dialog>
+<noscript><p class="wrap">This offline reader needs JavaScript.</p></noscript>
+<script src="data/series.js"></script>
+<script src="assets/reader.js"></script>
+</body>
+</html>

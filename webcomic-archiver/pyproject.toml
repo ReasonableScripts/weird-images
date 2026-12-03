@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comicarchiver"
+version = "0.1.0"
+description = "Personal offline archive of a Tumblr-hosted webcomic, in its intended reading order (CBZ, PDF, offline HTML)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.31",
+  "beautifulsoup4>=4.12",
+  "Pillow>=10.1",
+  "img2pdf>=0.5",
+]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.40"]
+gallery-dl = ["gallery-dl>=1.27"]
+test = ["pytest>=7"]
+
+[project.scripts]
+comicarchiver = "comicarchiver.cli:main"
+
+[tool.setuptools]
+packages = ["comicarchiver", "comicarchiver.export"]
+
+[tool.setuptools.package-data]
+"comicarchiver.export" = ["reader_assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,209 @@
+# Reading order for Jitterbug Jive's "Discord Whooves" storyline.
+#
+# Where this order comes from (all read on 2026-12-03, see docs/INVESTIGATION.md):
+#   * askdiscordwhooves.tumblr.com front page: "read Lovestruck Derpy first,
+#     The Time Master after Discord Whooves, the other side blogs after
+#     everything else", plus a "First Page" link to a chronological tag listing.
+#   * askdiscordwhooves.tumblr.com/tableofcontents: 4 seasons, 26 arcs, each
+#     linked to the post that opens it (the start_post values below).
+#   * askdiscordwhooves.tumblr.com/otherblogs and jitterbugjive.tumblr.com/projects.
+#
+# Anything marked UNVERIFIED was not confirmed against the blog's post list,
+# because the post lists were not crawled when this file was written. After
+# your first `fetch`, run `comicarchiver tags` and `comicarchiver check` and
+# adjust the filters here - the file is meant to be edited.
+
+[series]
+id = "discord-whooves"
+title = "Discord Whooves"
+creator = "Jitterbug Jive"
+creator_url = "https://jitterbugjive.tumblr.com/"
+description = "A Tumblr ask-comic told across several blogs: the prequel Lovestruck Derpy, the main story Discord Whooves (four seasons, 26 arcs, concluded 20 December 2023) and its side blogs."
+attribution = "All artwork and writing are by Jitterbug Jive (and, on the collaboration blogs, their co-creators), first published on the Tumblr blogs listed in this manifest. Every page keeps a link to its original post."
+usage_note = "Personal, non-commercial offline reading copy. Do not redistribute or re-upload; share links to the creator's blogs instead."
+related_not_included = [
+  { title = "Doctor Whooves and Assistant", url = "https://whoovesnassistant.tumblr.com/", why = "an audio series, not a comic; its own FAQ says it is unrelated to Discord Whooves" },
+  { title = "My Magic Grandpa", url = "http://www.mymagicgrandpa.com", why = "a separate webseries by the same creator, on its own site" },
+  { title = "Once Upon a Calamity, Bedeviled Dotty, WTF? I'm a Magical Girl's Familiar?!, The Character Lounge, Life With Jitters, Maddening Chaos, Ponies of Fort Neighers, Docs in a Box, CrappleJack, Jitter Pony", url = "https://jitterbugjive.tumblr.com/projects", why = "other projects on the creator's blog list that the creator does not name as part of this storyline's reading order" },
+]
+
+# ---------------------------------------------------------------------------
+[[volume]]
+id = "lovestruck-derpy"
+title = "Lovestruck Derpy"
+role = "prequel"
+blog = "lovestruck-derpy"
+note = "The prequel. The creator's instruction on the Discord Whooves blog is to read this first."
+# The blog's own "First Page" link redirects to this tag, oldest first.
+first_page_url = "https://lovestruck-derpy.tumblr.com/tagged/derpy+hooves/chrono"
+tags_any = ["derpy hooves"]
+reblogs = "include"      # a tag listing on Tumblr shows the blog's tagged reblogs too
+# UNVERIFIED: the blog still posts announcements (ask openings, dub progress)
+# that may carry the same tag. Once you know the date of the story's final
+# update, cut them off here:
+# before = 2020-01-01
+
+# ---------------------------------------------------------------------------
+[[volume]]
+id = "discord-whooves"
+title = "Discord Whooves"
+role = "main"
+blog = "askdiscordwhooves"
+note = "The main story. Seasons and arcs follow the creator's table of contents."
+first_page_url = "https://askdiscordwhooves.tumblr.com/tagged/doctor%20whooves/chrono"
+tags_any = ["doctor whooves"]
+reblogs = "include"
+# UNVERIFIED: tagging on this blog is not uniform. `check` lists original image
+# posts that the tag misses ("unplaced-posts"); add story pages among them with
+#   include_posts = [1234567890, ...]
+# The story concluded on 2023-12-20; to drop later announcements, set e.g.
+# before = 2024-01-01
+
+  [[volume.chapter]]
+  group = "Season 1"
+  title = "Arc 1: Opening, Meeting Octavia"
+  start_post = 14549156267
+  [[volume.chapter]]
+  group = "Season 1"
+  title = "Arc 2: Meeting Twilight"
+  start_post = 15284104163
+  [[volume.chapter]]
+  group = "Season 1"
+  title = "Arc 3: Poison Joked"
+  start_post = 17727574242
+  [[volume.chapter]]
+  group = "Season 1"
+  title = "Arc 4: Flight lessons with Rainbow Dash"
+  start_post = 20322310825
+  [[volume.chapter]]
+  group = "Season 1"
+  title = "Arc 5: Prom and The Master's Rage"
+  start_post = 23706404910
+
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 6: Ananta appears"
+  start_post = 27224325261
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 7: Unicorn Murders Begin"
+  start_post = 31177872760
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 8: Enter Jack Harkness"
+  start_post = 35894894733
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 9: Helping Scootaloo"
+  start_post = 37532727424
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 10: Spending time with Jack"
+  start_post = 40662707115
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 11: Quality time with Jack"
+  start_post = 45733613899
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 12: Visiting the Punverse"
+  start_post = 52949254795
+  [[volume.chapter]]
+  group = "Season 2"
+  title = "Arc 13: The Nimbus Casino"
+  start_post = 63058647768
+
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 14"
+  start_post = 69240963191
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 15: The Return of Pun"
+  start_post = 79254079149
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 16: Enter Vivian"
+  start_post = 84373049970
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 17: Slaughtercube Corner"
+  start_post = 98607005850
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 18: The City of Vannice"
+  start_post = 103966791705
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 19"
+  start_post = 185643282215
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 20: Enter Minuette"
+  start_post = 614786910065475584
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 21"
+  start_post = 644748684053168128
+  [[volume.chapter]]
+  group = "Season 3"
+  title = "Arc 22: Researching the Elements of Harmony"
+  start_post = 689953437524295680
+
+  [[volume.chapter]]
+  group = "Season 4"
+  title = "Arc 23: Aftermath of a Murder"
+  start_post = 699738060427034624
+  [[volume.chapter]]
+  group = "Season 4"
+  title = "Arc 24: Imprisoned in the Zero Room"
+  start_post = 707351818682957824
+  [[volume.chapter]]
+  group = "Season 4"
+  title = "Arc 25: Captive Jack"
+  start_post = 716588935956070400
+  [[volume.chapter]]
+  group = "Season 4"
+  title = "Arc 26: The Finale"
+  start_post = 724199059888521216
+
+# ---------------------------------------------------------------------------
+[[volume]]
+id = "the-time-master"
+title = "The Time Master"
+role = "side-story"
+blog = "askthetimemaster"
+note = "Side blog; the creator says to read it after Discord Whooves. A collaboration - Jitterbug Jive is credited as consultant/artist."
+# UNVERIFIED selection: every original image post on the blog, oldest first.
+reblogs = "exclude"
+
+# ---------------------------------------------------------------------------
+# The Discord Whooves front page names three more side blogs "for after
+# everything else" and gives no order among them; they are kept in the order
+# the creator lists them. All three use the UNVERIFIED default selection.
+[[volume]]
+id = "tantamount-time-turner"
+title = "Tantamount Time Turner"
+role = "side-story"
+optional = true
+blog = "tantamount-time-turner"
+note = "Side blog named by the creator for after everything else. UNVERIFIED: the blog address is taken from the creator's @mention."
+reblogs = "exclude"
+
+[[volume]]
+id = "torchwood-v"
+title = "Torchwood V:ESO"
+role = "side-story"
+optional = true
+blog = "torchwoodv"
+note = "Side blog named by the creator for after everything else. Marked discontinued on the creator's blog list."
+reblogs = "exclude"
+
+[[volume]]
+id = "valtavia"
+title = "Valtavia"
+role = "side-story"
+optional = true
+blog = "valtavia"
+note = "Side blog named by the creator for after everything else."
+reblogs = "exclude"
