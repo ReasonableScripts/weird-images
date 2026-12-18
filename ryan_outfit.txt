@@ -1,7 +1,7 @@
 [1] = {
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3478638287",
+		["UniqueID"] = "1200071088",
 		["EditorExpand"] = true,
 		["Name"] = "ryan",
 		["OwnerName"] = "self",
@@ -10,7 +10,7 @@
 		[1] = {
 			["self"] = {
 				["ClassName"] = "entity2",
-				["UniqueID"] = "3503952625",
+				["UniqueID"] = "1212984476",
 				["EditorExpand"] = true,
 				["Name"] = "hide player",
 				["NoDraw"] = true,
@@ -22,7 +22,7 @@
 		[2] = {
 			["self"] = {
 				["ClassName"] = "weapon",
-				["UniqueID"] = "1265695473",
+				["UniqueID"] = "1949539216",
 				["EditorExpand"] = true,
 				["Name"] = "hide weapon",
 				["NoDraw"] = true,
@@ -34,7 +34,7 @@
 		[3] = {
 			["self"] = {
 				["ClassName"] = "model2",
-				["UniqueID"] = "3694805173",
+				["UniqueID"] = "2703729684",
 				["EditorExpand"] = true,
 				["Name"] = "ryan body",
 				["Model"] = "https://raw.githubusercontent.com/ReasonableScripts/weird-images/ryan-model/ryan_pac.zip",
@@ -45,7 +45,7 @@
 				[1] = {
 					["self"] = {
 						["ClassName"] = "proxy",
-						["UniqueID"] = "1958804057",
+						["UniqueID"] = "3478638287",
 						["EditorExpand"] = true,
 						["Name"] = "body faces where you walk",
 						["VariableName"] = "Angles",
@@ -59,7 +59,7 @@
 				[2] = {
 					["self"] = {
 						["ClassName"] = "animation",
-						["UniqueID"] = "3708517688",
+						["UniqueID"] = "3514881269",
 						["EditorExpand"] = true,
 						["Name"] = "idle",
 						["SequenceName"] = "idle",
@@ -69,39 +69,105 @@
 				},
 				[3] = {
 					["self"] = {
-						["ClassName"] = "animation",
-						["UniqueID"] = "1253877686",
+						["ClassName"] = "proxy",
+						["UniqueID"] = "3694805173",
 						["EditorExpand"] = true,
-						["Name"] = "walk",
-						["SequenceName"] = "walk",
-						["Rate"] = 1,
+						["Name"] = "stride phase (keeps walk and turns in step)",
+						["VariableName"] = "Offset",
+						["AffectChildren"] = true,
+						["RootOwner"] = true,
+						["Expression"] = "(feedback() + ftime() * max(owner_velocity_length() / 2.15, 0.3) / 1.4) % 1",
 					},
 					["children"] = {
 						[1] = {
 							["self"] = {
-								["ClassName"] = "event",
+								["ClassName"] = "proxy",
 								["UniqueID"] = "3366729934",
 								["EditorExpand"] = true,
-								["Name"] = "while moving",
-								["Event"] = "speed",
-								["Operator"] = "above",
-								["Arguments"] = "30",
-								["Invert"] = true,
+								["Name"] = "remember body direction",
+								["VariableName"] = "DrawOrder",
+								["RootOwner"] = true,
+								["Expression"] = "(feedback() + (owner_velocity_length() > 0.6 and ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - feedback() + 540) % 360 - 180) * min(ftime() * 5, 1) or (abs((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180)) > 90 and ((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180) - sgn((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180)) * 90) * min(ftime() * 8, 1) or 0)) + 180) % 360 - 180",
 							},
 							["children"] = {
 							},
 						},
 						[2] = {
 							["self"] = {
-								["ClassName"] = "proxy",
-								["UniqueID"] = "2823296038",
+								["ClassName"] = "animation",
+								["UniqueID"] = "1253877686",
 								["EditorExpand"] = true,
-								["Name"] = "stride matches speed",
-								["VariableName"] = "Rate",
-								["RootOwner"] = true,
-								["Expression"] = "max(owner_velocity_length() / 2.15, 0.3)",
+								["Name"] = "walk",
+								["SequenceName"] = "walk",
+								["Rate"] = 0,
 							},
 							["children"] = {
+								[1] = {
+									["self"] = {
+										["ClassName"] = "event",
+										["UniqueID"] = "2823296038",
+										["EditorExpand"] = true,
+										["Name"] = "while moving",
+										["Event"] = "speed",
+										["Operator"] = "above",
+										["Arguments"] = "30",
+										["Invert"] = true,
+									},
+									["children"] = {
+									},
+								},
+							},
+						},
+						[3] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "1531725347",
+								["EditorExpand"] = true,
+								["Name"] = "show left while turning",
+								["VariableName"] = "Hide",
+								["AffectChildren"] = true,
+								["RootOwner"] = true,
+								["Expression"] = "(owner_velocity_length() > 0.7 and ((1 * ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180)) > 10 or (feedback() < 0.5 and (1 * ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180)) > 4))) and 0 or 1",
+							},
+							["children"] = {
+								[1] = {
+									["self"] = {
+										["ClassName"] = "animation",
+										["UniqueID"] = "3428605135",
+										["EditorExpand"] = true,
+										["Name"] = "walk turn left",
+										["SequenceName"] = "walk_turn_left",
+										["Rate"] = 0,
+									},
+									["children"] = {
+									},
+								},
+							},
+						},
+						[4] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "3708517688",
+								["EditorExpand"] = true,
+								["Name"] = "show right while turning",
+								["VariableName"] = "Hide",
+								["AffectChildren"] = true,
+								["RootOwner"] = true,
+								["Expression"] = "(owner_velocity_length() > 0.7 and ((-1 * ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180)) > 10 or (feedback() < 0.5 and (-1 * ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180)) > 4))) and 0 or 1",
+							},
+							["children"] = {
+								[1] = {
+									["self"] = {
+										["ClassName"] = "animation",
+										["UniqueID"] = "1958804057",
+										["EditorExpand"] = true,
+										["Name"] = "walk turn right",
+										["SequenceName"] = "walk_turn_right",
+										["Rate"] = 0,
+									},
+									["children"] = {
+									},
+								},
 							},
 						},
 					},
@@ -109,7 +175,7 @@
 				[4] = {
 					["self"] = {
 						["ClassName"] = "animation",
-						["UniqueID"] = "1531725347",
+						["UniqueID"] = "1265695473",
 						["EditorExpand"] = true,
 						["Name"] = "fidget (pac_event ryan_fidget)",
 						["SequenceName"] = "idle_break",
@@ -118,7 +184,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "event",
-								["UniqueID"] = "3428605135",
+								["UniqueID"] = "3503952625",
 								["EditorExpand"] = true,
 								["Name"] = "pac_event ryan_fidget",
 								["Event"] = "command",
@@ -132,50 +198,6 @@
 					},
 				},
 				[5] = {
-					["self"] = {
-						["ClassName"] = "text",
-						["UniqueID"] = "2695753998",
-						["EditorExpand"] = true,
-						["Name"] = "DEBUG neck readout (delete when fixed)",
-						["Bone"] = "",
-						["Position"] = Vector(0,0,190),
-						["TextOverride"] = "Proxy",
-						["Text"] = "neck turn: ",
-						["ConcatenateTextAndOverrideValue"] = true,
-						["DrawMode"] = "DrawTextOutlined",
-						["Font"] = "DermaLarge",
-						["RoundingPosition"] = 0,
-					},
-					["children"] = {
-						[1] = {
-							["self"] = {
-								["ClassName"] = "proxy",
-								["UniqueID"] = "2390851128",
-								["EditorExpand"] = true,
-								["Name"] = "remember body direction",
-								["VariableName"] = "DrawOrder",
-								["RootOwner"] = true,
-								["Expression"] = "(feedback() + (owner_velocity_length() > 0.6 and ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - feedback() + 540) % 360 - 180) * min(ftime() * 5, 1) or (abs((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180)) > 90 and ((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180) - sgn((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180)) * 90) * min(ftime() * 8, 1) or 0)) + 180) % 360 - 180",
-							},
-							["children"] = {
-							},
-						},
-						[2] = {
-							["self"] = {
-								["ClassName"] = "proxy",
-								["UniqueID"] = "1647892279",
-								["EditorExpand"] = true,
-								["Name"] = "show",
-								["VariableName"] = "DynamicTextValue",
-								["RootOwner"] = true,
-								["Expression"] = "clamp((owner_eye_angle_yaw() * 90 - property(\"DrawOrder\") + 540) % 360 - 180, -90, 90)",
-							},
-							["children"] = {
-							},
-						},
-					},
-				},
-				[6] = {
 					["self"] = {
 						["ClassName"] = "bone3",
 						["UniqueID"] = "1404285457",
@@ -237,7 +259,7 @@
 						},
 					},
 				},
-				[7] = {
+				[6] = {
 					["self"] = {
 						["ClassName"] = "bone3",
 						["UniqueID"] = "1922121676",
@@ -299,7 +321,7 @@
 						},
 					},
 				},
-				[8] = {
+				[7] = {
 					["self"] = {
 						["ClassName"] = "bone3",
 						["UniqueID"] = "1300026767",
@@ -361,7 +383,7 @@
 						},
 					},
 				},
-				[9] = {
+				[8] = {
 					["self"] = {
 						["ClassName"] = "bone3",
 						["UniqueID"] = "1389609433",
