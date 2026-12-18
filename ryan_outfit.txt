@@ -1,7 +1,7 @@
 [1] = {
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "3503055453",
+		["UniqueID"] = "2796035739",
 		["EditorExpand"] = true,
 		["Name"] = "ryan",
 		["OwnerName"] = "self",
@@ -10,7 +10,7 @@
 		[1] = {
 			["self"] = {
 				["ClassName"] = "entity2",
-				["UniqueID"] = "1404285457",
+				["UniqueID"] = "1369140570",
 				["EditorExpand"] = true,
 				["Name"] = "hide player",
 				["NoDraw"] = true,
@@ -22,7 +22,7 @@
 		[2] = {
 			["self"] = {
 				["ClassName"] = "weapon",
-				["UniqueID"] = "2570621944",
+				["UniqueID"] = "2862494042",
 				["EditorExpand"] = true,
 				["Name"] = "hide weapon",
 				["NoDraw"] = true,
@@ -34,18 +34,32 @@
 		[3] = {
 			["self"] = {
 				["ClassName"] = "model2",
-				["UniqueID"] = "3301595691",
+				["UniqueID"] = "1161042648",
 				["EditorExpand"] = true,
-				["Name"] = "ryan",
+				["Name"] = "ryan body",
 				["Model"] = "https://raw.githubusercontent.com/ReasonableScripts/weird-images/ryan-model/ryan_pac.zip",
-				["Bone"] = "pos_ang",
-				["Size"] = 1,
+				["Bone"] = "pos_noang",
+				["Size"] = 0.55,
 			},
 			["children"] = {
 				[1] = {
 					["self"] = {
-						["ClassName"] = "animation",
+						["ClassName"] = "proxy",
 						["UniqueID"] = "1311111475",
+						["EditorExpand"] = true,
+						["Name"] = "body faces where you walk",
+						["VariableName"] = "Angles",
+						["Axis"] = "y",
+						["RootOwner"] = true,
+						["Expression"] = "(feedback() + (owner_velocity_length() > 0.6 and ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - feedback() + 540) % 360 - 180) * min(ftime() * 5, 1) or (abs((((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180)) > 100 and (((owner_eye_angle_yaw() * 90) - feedback() + 540) % 360 - 180) * min(ftime() * 3, 1) or 0)) + 180) % 360 - 180",
+					},
+					["children"] = {
+					},
+				},
+				[2] = {
+					["self"] = {
+						["ClassName"] = "animation",
+						["UniqueID"] = "3301595691",
 						["EditorExpand"] = true,
 						["Name"] = "idle",
 						["SequenceName"] = "idle",
@@ -53,7 +67,7 @@
 					["children"] = {
 					},
 				},
-				[2] = {
+				[3] = {
 					["self"] = {
 						["ClassName"] = "animation",
 						["UniqueID"] = "2695753998",
@@ -85,14 +99,14 @@
 								["Name"] = "stride matches speed",
 								["VariableName"] = "Rate",
 								["RootOwner"] = true,
-								["Expression"] = "max(owner_velocity_length() / 173, 0.4)",
+								["Expression"] = "max(owner_velocity_length() / 2.15, 0.3)",
 							},
 							["children"] = {
 							},
 						},
 					},
 				},
-				[3] = {
+				[4] = {
 					["self"] = {
 						["ClassName"] = "animation",
 						["UniqueID"] = "1207388624",
@@ -111,6 +125,78 @@
 								["Operator"] = "equal",
 								["Arguments"] = "ryan_fidget",
 								["Invert"] = true,
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+				[5] = {
+					["self"] = {
+						["ClassName"] = "bone3",
+						["UniqueID"] = "2570621944",
+						["EditorExpand"] = true,
+						["Name"] = "look 2",
+						["Bone"] = "c subneck  2 x",
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "1404285457",
+								["EditorExpand"] = true,
+								["Name"] = "follow mouse",
+								["VariableName"] = "Angles",
+								["RootOwner"] = true,
+								["Expression"] = "0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.04 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.997), 0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.702 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0), 0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * -0.706 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.06)",
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+				[6] = {
+					["self"] = {
+						["ClassName"] = "bone3",
+						["UniqueID"] = "1249103477",
+						["EditorExpand"] = true,
+						["Name"] = "look 3",
+						["Bone"] = "c subneck  3 x",
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "3503055453",
+								["EditorExpand"] = true,
+								["Name"] = "follow mouse",
+								["VariableName"] = "Angles",
+								["RootOwner"] = true,
+								["Expression"] = "0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.038 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.997), 0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.748 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * -0.002), 0.3 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * -0.659 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.057)",
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+				[7] = {
+					["self"] = {
+						["ClassName"] = "bone3",
+						["UniqueID"] = "1922121676",
+						["EditorExpand"] = true,
+						["Name"] = "look 4",
+						["Bone"] = "c subneck  4 x",
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "3179419893",
+								["EditorExpand"] = true,
+								["Name"] = "follow mouse",
+								["VariableName"] = "Angles",
+								["RootOwner"] = true,
+								["Expression"] = "0.4 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.036 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.998), 0.4 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * 0.767 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * -0.004), 0.4 * (clamp((owner_eye_angle_yaw() * 90 - property(\"Angles\", \"y\", \"ryan body\") + 540) % 360 - 180, -80, 80) * -0.635 + clamp((1 - 2 * owner_eye_angle_pitch()) * 89, -45, 45) * 0.053)",
 							},
 							["children"] = {
 							},
