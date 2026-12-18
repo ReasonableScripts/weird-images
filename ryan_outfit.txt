@@ -137,7 +137,7 @@
 								["Name"] = "slide toward turn left/right",
 								["VariableName"] = "Range",
 								["RootOwner"] = true,
-								["Expression"] = "feedback() + ((owner_velocity_length() > 0.7 and clamp(((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180) / 20, -1, 1) or 0) - feedback()) * min(ftime() * 6, 1)",
+								["Expression"] = "feedback() + ((owner_velocity_length() > 0.7 and clamp(((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - property(\"DrawOrder\") + 540) % 360 - 180) / 35, -0.7, 0.7) or 0) - feedback()) * min(ftime() * 9, 1)",
 							},
 							["children"] = {
 							},
