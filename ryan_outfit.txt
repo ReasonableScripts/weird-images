@@ -1,0 +1,123 @@
+[1] = {
+	["self"] = {
+		["ClassName"] = "group",
+		["UniqueID"] = "3503055453",
+		["EditorExpand"] = true,
+		["Name"] = "ryan",
+		["OwnerName"] = "self",
+	},
+	["children"] = {
+		[1] = {
+			["self"] = {
+				["ClassName"] = "entity2",
+				["UniqueID"] = "1404285457",
+				["EditorExpand"] = true,
+				["Name"] = "hide player",
+				["NoDraw"] = true,
+				["DrawShadow"] = false,
+			},
+			["children"] = {
+			},
+		},
+		[2] = {
+			["self"] = {
+				["ClassName"] = "weapon",
+				["UniqueID"] = "2570621944",
+				["EditorExpand"] = true,
+				["Name"] = "hide weapon",
+				["NoDraw"] = true,
+				["DrawShadow"] = false,
+			},
+			["children"] = {
+			},
+		},
+		[3] = {
+			["self"] = {
+				["ClassName"] = "model2",
+				["UniqueID"] = "3301595691",
+				["EditorExpand"] = true,
+				["Name"] = "ryan",
+				["Model"] = "https://raw.githubusercontent.com/ReasonableScripts/weird-images/ryan-model/ryan_pac.zip",
+				["Bone"] = "pos_ang",
+				["Size"] = 1,
+			},
+			["children"] = {
+				[1] = {
+					["self"] = {
+						["ClassName"] = "animation",
+						["UniqueID"] = "1311111475",
+						["EditorExpand"] = true,
+						["Name"] = "idle",
+						["SequenceName"] = "idle",
+					},
+					["children"] = {
+					},
+				},
+				[2] = {
+					["self"] = {
+						["ClassName"] = "animation",
+						["UniqueID"] = "2695753998",
+						["EditorExpand"] = true,
+						["Name"] = "walk",
+						["SequenceName"] = "walk",
+						["Rate"] = 1,
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "event",
+								["UniqueID"] = "2390851128",
+								["EditorExpand"] = true,
+								["Name"] = "while moving",
+								["Event"] = "speed",
+								["Operator"] = "above",
+								["Arguments"] = "30",
+								["Invert"] = true,
+							},
+							["children"] = {
+							},
+						},
+						[2] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "1647892279",
+								["EditorExpand"] = true,
+								["Name"] = "stride matches speed",
+								["VariableName"] = "Rate",
+								["RootOwner"] = true,
+								["Expression"] = "max(owner_velocity_length() / 173, 0.4)",
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+				[3] = {
+					["self"] = {
+						["ClassName"] = "animation",
+						["UniqueID"] = "1207388624",
+						["EditorExpand"] = true,
+						["Name"] = "fidget (pac_event ryan_fidget)",
+						["SequenceName"] = "idle_break",
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "event",
+								["UniqueID"] = "3795742288",
+								["EditorExpand"] = true,
+								["Name"] = "pac_event ryan_fidget",
+								["Event"] = "command",
+								["Operator"] = "equal",
+								["Arguments"] = "ryan_fidget",
+								["Invert"] = true,
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+			},
+		},
+	},
+},
