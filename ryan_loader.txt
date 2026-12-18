@@ -1,0 +1,23 @@
+[1] = {
+	["children"] = {
+		[1] = {
+			["children"] = {
+			},
+			["self"] = {
+				["ClassName"] = "model2",
+				["Name"] = "ryan model loader",
+				["Model"] = "https://raw.githubusercontent.com/ReasonableScripts/weird-images/ryan-model/ryan_pac.zip",
+				["Alpha"] = 0,
+				["Size"] = 0.01,
+				["UniqueID"] = "1873462051",
+			},
+		},
+	},
+	["self"] = {
+		["ClassName"] = "group",
+		["Name"] = "ryan loader",
+		["OwnerName"] = "self",
+		["EditorExpand"] = true,
+		["UniqueID"] = "3920517764",
+	},
+},
