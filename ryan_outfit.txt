@@ -1,7 +1,7 @@
 [1] = {
 	["self"] = {
 		["ClassName"] = "group",
-		["UniqueID"] = "2033639716",
+		["UniqueID"] = "3366729934",
 		["EditorExpand"] = true,
 		["Name"] = "ryan",
 		["OwnerName"] = "self",
@@ -10,7 +10,7 @@
 		[1] = {
 			["self"] = {
 				["ClassName"] = "entity2",
-				["UniqueID"] = "2796035739",
+				["UniqueID"] = "2033639716",
 				["EditorExpand"] = true,
 				["Name"] = "hide player",
 				["NoDraw"] = true,
@@ -22,7 +22,7 @@
 		[2] = {
 			["self"] = {
 				["ClassName"] = "weapon",
-				["UniqueID"] = "1300026767",
+				["UniqueID"] = "1389609433",
 				["EditorExpand"] = true,
 				["Name"] = "hide weapon",
 				["NoDraw"] = true,
@@ -34,7 +34,7 @@
 		[3] = {
 			["self"] = {
 				["ClassName"] = "model2",
-				["UniqueID"] = "2862494042",
+				["UniqueID"] = "1300026767",
 				["EditorExpand"] = true,
 				["Name"] = "ryan body",
 				["Model"] = "https://raw.githubusercontent.com/ReasonableScripts/weird-images/ryan-model/ryan_pac.zip",
@@ -45,7 +45,7 @@
 				[1] = {
 					["self"] = {
 						["ClassName"] = "proxy",
-						["UniqueID"] = "1161042648",
+						["UniqueID"] = "2862494042",
 						["EditorExpand"] = true,
 						["Name"] = "body faces where you walk",
 						["VariableName"] = "Angles",
@@ -59,7 +59,7 @@
 				[2] = {
 					["self"] = {
 						["ClassName"] = "animation",
-						["UniqueID"] = "1369140570",
+						["UniqueID"] = "2796035739",
 						["EditorExpand"] = true,
 						["Name"] = "idle",
 						["SequenceName"] = "idle",
@@ -70,7 +70,7 @@
 				[3] = {
 					["self"] = {
 						["ClassName"] = "animation",
-						["UniqueID"] = "1249103477",
+						["UniqueID"] = "1922121676",
 						["EditorExpand"] = true,
 						["Name"] = "walk",
 						["SequenceName"] = "walk",
@@ -80,7 +80,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "event",
-								["UniqueID"] = "2570621944",
+								["UniqueID"] = "1249103477",
 								["EditorExpand"] = true,
 								["Name"] = "while moving",
 								["Event"] = "speed",
@@ -94,7 +94,7 @@
 						[2] = {
 							["self"] = {
 								["ClassName"] = "proxy",
-								["UniqueID"] = "3503055453",
+								["UniqueID"] = "3179419893",
 								["EditorExpand"] = true,
 								["Name"] = "stride matches speed",
 								["VariableName"] = "Rate",
@@ -109,7 +109,7 @@
 				[4] = {
 					["self"] = {
 						["ClassName"] = "animation",
-						["UniqueID"] = "1922121676",
+						["UniqueID"] = "1369140570",
 						["EditorExpand"] = true,
 						["Name"] = "fidget (pac_event ryan_fidget)",
 						["SequenceName"] = "idle_break",
@@ -118,7 +118,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "event",
-								["UniqueID"] = "3179419893",
+								["UniqueID"] = "1161042648",
 								["EditorExpand"] = true,
 								["Name"] = "pac_event ryan_fidget",
 								["Event"] = "command",
@@ -133,8 +133,40 @@
 				},
 				[5] = {
 					["self"] = {
-						["ClassName"] = "bone3",
+						["ClassName"] = "text",
 						["UniqueID"] = "1647892279",
+						["EditorExpand"] = true,
+						["Name"] = "DEBUG readout (delete when fixed)",
+						["Bone"] = "",
+						["Position"] = Vector(0,0,170),
+						["TextOverride"] = "ProxyVector",
+						["Text"] = "eye / body / neck: ",
+						["ConcatenateTextAndOverrideValue"] = true,
+						["DrawMode"] = "DrawTextOutlined",
+						["Font"] = "DermaLarge",
+						["RoundingPosition"] = 0,
+					},
+					["children"] = {
+						[1] = {
+							["self"] = {
+								["ClassName"] = "proxy",
+								["UniqueID"] = "2390851128",
+								["EditorExpand"] = true,
+								["Name"] = "debug values",
+								["VariableName"] = "DynamicVectorValue",
+								["RootOwner"] = true,
+								["Extra1"] = "((var1() or 0) + (owner_velocity_length() > 0.6 and ((deg(atan2(-owner_velocity_world_right(), -owner_velocity_world_forward())) - (var1() or 0) + 540) % 360 - 180) * min(ftime() * 5, 1) or (abs((((owner_eye_angle_yaw() * 90) - (var1() or 0) + 540) % 360 - 180)) > 90 and ((((owner_eye_angle_yaw() * 90) - (var1() or 0) + 540) % 360 - 180) - sgn((((owner_eye_angle_yaw() * 90) - (var1() or 0) + 540) % 360 - 180)) * 90) * min(ftime() * 8, 1) or 0)) + 180) % 360 - 180",
+								["Expression"] = "owner_eye_angle_yaw() * 90, (var1() or 0), clamp((owner_eye_angle_yaw() * 90 - (var1() or 0) + 540) % 360 - 180, -90, 90)",
+							},
+							["children"] = {
+							},
+						},
+					},
+				},
+				[6] = {
+					["self"] = {
+						["ClassName"] = "bone3",
+						["UniqueID"] = "3795742288",
 						["EditorExpand"] = true,
 						["Name"] = "neck yaw 1",
 						["Bone"] = "c subneck  1 x",
@@ -143,7 +175,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "proxy",
-								["UniqueID"] = "2390851128",
+								["UniqueID"] = "2695753998",
 								["EditorExpand"] = true,
 								["Name"] = "follow view",
 								["VariableName"] = "Angles",
@@ -156,10 +188,10 @@
 						},
 					},
 				},
-				[6] = {
+				[7] = {
 					["self"] = {
 						["ClassName"] = "bone3",
-						["UniqueID"] = "3795742288",
+						["UniqueID"] = "1311111475",
 						["EditorExpand"] = true,
 						["Name"] = "neck yaw 2",
 						["Bone"] = "c subneck  2 x",
@@ -168,7 +200,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "proxy",
-								["UniqueID"] = "2695753998",
+								["UniqueID"] = "1207388624",
 								["EditorExpand"] = true,
 								["Name"] = "follow view",
 								["VariableName"] = "Angles",
@@ -181,10 +213,10 @@
 						},
 					},
 				},
-				[7] = {
+				[8] = {
 					["self"] = {
 						["ClassName"] = "bone3",
-						["UniqueID"] = "1311111475",
+						["UniqueID"] = "1404285457",
 						["EditorExpand"] = true,
 						["Name"] = "neck yaw 3",
 						["Bone"] = "c subneck  3 x",
@@ -193,7 +225,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "proxy",
-								["UniqueID"] = "1207388624",
+								["UniqueID"] = "3301595691",
 								["EditorExpand"] = true,
 								["Name"] = "follow view",
 								["VariableName"] = "Angles",
@@ -206,10 +238,10 @@
 						},
 					},
 				},
-				[8] = {
+				[9] = {
 					["self"] = {
 						["ClassName"] = "bone3",
-						["UniqueID"] = "1404285457",
+						["UniqueID"] = "3503055453",
 						["EditorExpand"] = true,
 						["Name"] = "head pitch",
 						["Bone"] = "c subneck  4 x",
@@ -218,7 +250,7 @@
 						[1] = {
 							["self"] = {
 								["ClassName"] = "proxy",
-								["UniqueID"] = "3301595691",
+								["UniqueID"] = "2570621944",
 								["EditorExpand"] = true,
 								["Name"] = "follow view",
 								["VariableName"] = "Angles",
